@@ -1,0 +1,66 @@
+ГОТОВЫЙ КОД ЛР №3 — Laravel 12 + SQLite
+
+Архив рассчитан на уже созданный проект C:\cod\grandmasters_lab3.
+Распакуйте содержимое архива прямо в эту папку с заменой файлов.
+Папки vendor и node_modules в архив не включены.
+
+1. В php.ini должны быть включены:
+   extension=fileinfo
+   extension=zip
+   extension=pdo_sqlite
+   extension=sqlite3
+   extension=gd
+
+2. В .env должно быть:
+   DB_CONNECTION=sqlite
+
+3. Убедитесь, что существует файл:
+   database\database.sqlite
+
+4. Для учебной БД проще пересоздать таблицы и заполнить 5 объектов:
+   php artisan migrate:fresh --seed
+
+   ВНИМАНИЕ: команда удаляет текущие таблицы этой учебной БД.
+
+5. Создайте ссылку на storage:
+   php artisan storage:link
+
+6. Установите фронтенд-зависимости:
+   npm install
+
+7. Соберите Bootstrap, jQuery и SCSS/JS через Laravel Mix:
+   npm run dev
+
+   Автоматическая пересборка:
+   npm run watch
+
+8. Запустите Laravel:
+   php artisan serve
+
+9. Откройте:
+   http://127.0.0.1:8000
+
+TINKER ПО ЗАДАНИЮ:
+php artisan tinker
+\App\Models\Grandmaster::first();
+exit
+
+РЕАЛИЗОВАНО:
+- Laravel 12 + SQLite
+- миграция grandmasters
+- snake_case поля
+- Eloquent-модель
+- мутатор birth_date
+- Soft Deletes
+- resource controller: index/create/store/show/edit/update/destroy
+- resource routes
+- Blade
+- список объектов
+- отдельное show-представление на Bootstrap Modal-разметке
+- одна форма для create/edit
+- HTML5 + Bootstrap validation
+- Validation Rules в контроллере
+- загрузка изображений
+- изменение размера изображения до 900x650 через GD
+- изображения в storage/app/public/grandmasters
+- Bootstrap + jQuery + SCSS/JS через Laravel Mix
